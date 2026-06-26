@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopFind — search items across online stores</title>
+  <meta name="description" content="Search for products across online stores, just like a normal Google search." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛍️</text></svg>" />
+</head>
+<body>
+  <main id="app" class="app app--home">
+    <header class="hero">
+      <h1 class="logo">
+        <span class="logo__shop">Shop</span><span class="logo__find">Find</span>
+      </h1>
+      <p class="tagline">Find items on online stores — search like you Google.</p>
+
+      <form id="search-form" class="search" role="search" autocomplete="off">
+        <span class="search__icon" aria-hidden="true">🔍</span>
+        <input
+          id="search-input"
+          class="search__input"
+          type="search"
+          name="q"
+          placeholder="Search for headphones, sneakers, coffee maker…"
+          aria-label="Search for products"
+          required
+        />
+        <button id="clear-btn" class="search__clear" type="button" aria-label="Clear search" hidden>×</button>
+        <button class="search__submit" type="submit">Search</button>
+      </form>
+
+      <div class="suggestions" id="suggestions" aria-label="Try searching for">
+        <span class="suggestions__label">Try:</span>
+        <button class="chip" type="button">laptop</button>
+        <button class="chip" type="button">running shoes</button>
+        <button class="chip" type="button">perfume</button>
+        <button class="chip" type="button">sunglasses</button>
+        <button class="chip" type="button">watch</button>
+      </div>
+    </header>
+
+    <section class="controls" id="controls" hidden>
+      <div class="controls__meta" id="results-meta"></div>
+      <div class="controls__filters">
+        <label class="control">
+          <span>Sort</span>
+          <select id="sort-select">
+            <option value="relevance">Relevance</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="rating-desc">Top rated</option>
+          </select>
+        </label>
+        <label class="control">
+          <span>Store</span>
+          <select id="store-select">
+            <option value="all">All stores</option>
+          </select>
+        </label>
+        <label class="control control--price">
+          <span>Max price</span>
+          <input type="number" id="max-price" min="0" step="10" placeholder="any" />
+        </label>
+      </div>
+    </section>
+
+    <section class="storelinks" id="storelinks" hidden aria-label="Search directly on real stores"></section>
+
+    <section class="status" id="status" aria-live="polite"></section>
+
+    <section class="results" id="results"></section>
+  </main>
+
+  <footer class="footer">
+    <p>ShopFind aggregates demo product catalogs and links out to real stores. Prices are illustrative.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
